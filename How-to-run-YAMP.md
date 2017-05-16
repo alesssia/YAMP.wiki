@@ -1,5 +1,3 @@
-# How to run YAMP
-
 This tutorial aims at explaining, step by step, how to set the YAMP parameters and how to run it. It will also describe the output files. Please note that the parameters used in this tutorial are those you will find in your `nextflow.config` file!
 
 
