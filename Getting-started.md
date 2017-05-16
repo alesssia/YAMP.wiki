@@ -1,5 +1,3 @@
-# Getting started
-
 Before running YAMP you need to check whether all the required additional tools and databases are available on your system (that is, either on your local machine or on your HPC facility).
 
 ## Dependencies
