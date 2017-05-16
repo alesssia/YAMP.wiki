@@ -1,0 +1,40 @@
+# Getting started
+
+Before running YAMP you need to check whether all the required additional tools and databases are available on your system (that is, either on your local machine or on your HPC facility).
+
+## Dependencies
+
+YAMP requires several additional tools to work properly, and all of them should be in the system path with execute and read permission.
+
+The list of tools that should be available includes:
+
+- Nextflow ([https://github.com/nextflow-io/nextflow](https://github.com/nextflow-io/nextflow))
+- fastQC v0.11.2+ ([http://www.bioinformatics.babraham.ac.uk/projects/fastqc](http://www.bioinformatics.babraham.ac.uk/projects/fastqc))
+- BBmap v36.92+ ([https://sourceforge.net/projects/bbmap](http://www.bioinformatics.babraham.ac.uk/projects/fastqc))
+- Samtools v1.3.1 ([http://samtools.sourceforge.net](http://samtools.sourceforge.net))
+- MetaPhlAn2 v2.0+ ([https://bitbucket.org/biobakery/metaphlan2](https://bitbucket.org/biobakery/metaphlan2))
+- QIIME v1.9.1+ ([http://qiime.org](http://qiime.org))
+- HUMAnN2 v0.9.9+ ([https://bitbucket.org/biobakery/humann2](https://bitbucket.org/biobakery/humann2))
+
+Following the links, you will find detailed instructions on how to install them, as explained by their developers. 
+Notably, MetaPhlAn2, QIIME, and HUMAnN2 are also available in [bioconda](https://anaconda.org/bioconda/), and can be installed (if you have [anaconda](https://www.continuum.io/downloads) available on the selected machine!) using the following command:
+
+```
+conda install -c bioconda  metaphlan2=2.6.0 qiime=1.9.1 humann2=0.9.9
+```
+
+If you can't or do not know how to install these tools, you can use the Docker container that has been made available with the YAMP pipeline. You can find more information on Docker on this tutorial on [[How to use Docker|How to use Docker]]. Please note that to use the Docker container, Docker ([https://www.docker.com](https://www.docker.com)) should be installed!
+
+
+## Other requirements
+
+YAMP requires a set of databases that are queried during its execution. Some of them should be automatically downloaded when installing the tools listed in the dependencies (or using specialised scripts, as those available with HUMAnN2), whilst other should be created by the user. Specifically, you will need:
+
+- a FASTA file listing the adapter sequences to remove in the trimming step. This file should be available within the BBmap installation. If not, please download it from [here](https://github.com/BioInfoTools/BBMap/blob/master/resources/adapters.fa);
+- two FASTA file describing synthetic contaminants. These files (`sequencing_artifacts.fa.gz` and `phix174_ill.ref.fa.gz`) should be available within the BBmap installation. If not, please download them from [here](https://sourceforge.net/projects/bbmap/);
+- a FASTA file describing the contaminating genome(s). This file should be created by the users according to the contaminants present in their dataset. When analysing human metagenome, we suggest the users to always include the human genome. Please note that this file should be indexed beforehand. This can be done using BBMap, using the following command: `bbmap.sh -Xmx24G ref=my_contaminants_genomes.fa.gz `. 
+	We suggest to download the FASTA file provided by Brian Bushnell for removing human contamination, using the instruction available [here](http://seqanswers.com/forums/showthread.php?t=42552);
+- the BowTie2 database file for MetaPhlAn2. This file should be available within the MetaPhlAn2 installation. If not, please download it from [here](https://bitbucket.org/biobakery/metaphlan2/src/40d1bf693089836b5895623dd9ab1b21eb9a794c/db_v20/);
+- the ChocoPhlAn and UniRef databases, that can be downloaded directly by HUMAnN2, as explained [here](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-5-download-the-databases);
+- [optional] a phylogenetic tree used by QIIME to compute a set of alpha-diversity measures (see [here](http://qiime.org/scripts/alpha_diversity.html) for details).
+
