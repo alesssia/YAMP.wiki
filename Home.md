@@ -1,5 +1,3 @@
-# YAMP wiki
-
 Welcome to the YAMP wiki. 
 
 Briefly, YAMP (Yet Another Metagenomic Pipeline) aims at automating the analysis of metagenomic data. It starts from the raw sequencing data and has a strong focus on quality control, allowing the data processing up to the functional annotation. More information can be found in the [[YAMP workflow|YAMP workflow]] page, or in the project [GitHub README](https://github.com/alesssia/YAMP).
