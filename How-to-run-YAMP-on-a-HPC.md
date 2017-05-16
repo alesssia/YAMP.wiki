@@ -1,5 +1,3 @@
-# How to run YAMP on a HPC
-
 This tutorial aims at explaining how to run YAMP on High-performance computing (HPC) facilities, and includes some information that can be useful also locally! 
 
 
