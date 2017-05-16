@@ -1,5 +1,3 @@
-# How to use Docker
-
 Using YAMP with Docker is very simple, but getting the Docker image requires an extra independent step that should be performed (once) on each machine you will use to run YAMP.  
 
 Please note that this tutorial refers to the Example we used in the [[How to run YAMP|How to run YAMP]] tutorial and that you need to have [Docker](https://www.docker.com) installed.
