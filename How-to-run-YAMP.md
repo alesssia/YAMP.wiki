@@ -47,7 +47,7 @@ executor = 'pbs'
 queue = 'metagenome'
 ```
 
-(more information on how to run YAMP on other HPC systems can be found in the [[How to run YAMP on HPC|How to run YAMP on HPC]] tutorial).
+(more information on how to run YAMP on other HPC systems can be found in the [[How to run YAMP on a HPC|How to run YAMP on a HPC]] tutorial).
 
 Please note that the other processes' specifications, namely running time, CPU and memory, have been optimised using our in-house metagenomic dataset, that is composed by about 2000 faecal samples with very different data quality and thus very different requirements. These values may require some tuning, but we are confident that they will cover most of the users' scenarios.
 
