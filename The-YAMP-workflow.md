@@ -1,5 +1,3 @@
-## The YAMP workflow
-
 <img src="https://sites.google.com/site/populationgenomics/yamp/pipeline.png?attredirects=0" height="800px">
 
 The image above depicts the key steps in the analysis of a metagenomic sample. White rectangles represent data to be provided in input, and blue rectangles those produced in output. Pentagons represent the analysis steps. The proposed pipeline can be run in two modes, that is either *"complete"*, that is the analysis will be carried out from the raw data up to the functional annotation (green, orange and pink blocks) or it can be limited to the QC steps, that is, only the steps in the green and orange blocks will be run.
