@@ -4,7 +4,7 @@ Briefly, YAMP (Yet Another Metagenomic Pipeline) aims at automating the analysis
 
 This wiki includes several tutorials, but it is recommended to start with [[How to run YAMP|How to run YAMP]]. This tutorial will explain how to set the parameters in the `nextflow.config` file, and describe the files that will be produced in output.
 
-Tutorials on [[How to use Docker|How to use Docker]] and [[How to run YAMP on HPC|How to run YAMP on HPC]] are also available!
+Tutorials on [[How to use Docker|How to use Docker]] and [[How to run YAMP on a HPC|How to run YAMP on a HPC]] are also available!
 
 Please, before running YAMP, check if you have all the dependencies installed, as explained in the [[Getting started|Getting started]] section and in the project [GitHub README](https://github.com/alesssia/YAMP).
 
