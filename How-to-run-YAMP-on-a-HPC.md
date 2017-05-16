@@ -20,7 +20,7 @@ but Nextflow supports multiple executors, among others:
 - [LSF](http://en.wikipedia.org/wiki/Platform_LSF): `executor = 'lsf'`
 - [SLURM](https://computing.llnl.gov/linux/slurm/): `executor = 'slurm'`
 
-You can find more information on the supported scheduler on the [Nextflow documetation](https://www.nextflow.io/docs/latest/executor.html)
+You can find more information on the supported schedulers on the [Nextflow documetation](https://www.nextflow.io/docs/latest/executor.html)
 	
 To run YAMP locally, you should comment/remove the `executor` parameter from the `nextflow.config` file.	
 
