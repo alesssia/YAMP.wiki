@@ -24,17 +24,15 @@ Done, now it is time to run YAMP with Docker!
 Regardless of the way you got your Docker image, it can be used by YAMP by adding the adding the `-with-docker` option followed by the image name (`yampdocker`), that is, the following command:
 
 ```
-nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir 
-  -with-docker yampdocker
+nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker yampdocker
 ```
 
-where `R1` and `R2` represent the path to the raw data (two compressed FASTQ file), `mysample` is a prefix that will be used to label all the resulting files, and `outputdir` is the directory where the results will be stored. 
+where `R1` and `R2` represent the path to the raw data (two compressed FASTQ file), `mysample` is a prefix that will be used to label all the resulting files, `outputdir` is the directory where the results will be stored, and `MODE` is any of the following: < QC, characterisation, complete >.
 
 So, to run YAMP with Docker on the example presented in the [[How to run YAMP|How to run YAMP]]) tutorial, one should run: 
 
 ```
-nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz
- --prefix Meta_HIT_ERR011089 --outdir ./data
+nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete -with-docker yampdocker 
 ```
 
 Simple, isn't it?
