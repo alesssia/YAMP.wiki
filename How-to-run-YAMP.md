@@ -31,7 +31,7 @@ chocophlan="./resources/chocophlan"
 uniref="./resources/uniref/uniref90"	
 ```
 
-We would like to run the complete pipeline, so we set `qconly = false`, but we are not interested in evaluating diversity measure based on the phylogenetic tree, so we specify `treepath = "null"`. Also, we do not want to keep either the QC nor the MetaPhlAn2 and HUMAnN2 temporary files (that are usually huge) and so we set both `keepQCtmpfile = false` and `keepCCtmpfile = false`. We will keep the default parameter for trimming and decontamination, that are already specified in the configuration file. 
+We are not interested in evaluating diversity measure based on the phylogenetic tree, so we specify `treepath = "null"`. Also, we do not want to keep either the QC nor the MetaPhlAn2 and HUMAnN2 temporary files (that are usually huge) and so we set both `keepQCtmpfile = false` and `keepCCtmpfile = false`. We will keep the default parameter for trimming and decontamination, that are already specified in the configuration file. 
 
 We suggest using 4 threads to speed up the computation and at least 24GB of RAM, in order to be able to run the decontamination step with large genomes, that is, to set the following parameters:
 
@@ -67,10 +67,12 @@ We can now run YAMP with the following command:
 
 ```
 nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz
- --prefix Meta_HIT_ERR011089 --outdir ./data
+ --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete
 ```
 
-## Look at the output
+We use mode `complete` because we would like to run the complete pipeline. If we wanted to limit our analysis to the QC steps we should have set `--mode QC`. Is it also possible to run YAMP on externally QC'ed files using `--mode characterisation`, as detailed in the [[How to run YAMP with QC'ed reads|How to run YAMP with QC'ed reads]] tutorial). 
+
+## Output files
 
 At the termination of the computation, we will obtain, in the data folder, a subfolder called `Meta_HIT_ERR011089` (that is, as the selected prefix) which contains three sets of files describing, respectively, the results of the quality assessment of the raw data, namely:
 
