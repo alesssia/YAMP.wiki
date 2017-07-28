@@ -37,6 +37,10 @@ nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011
 
 Simple, isn't it?
 
+## A word of caution
 
+Nextflow is not included in the Docker image and should be installed independently as explained [here](https://www.nextflow.io/docs/latest/getstarted.html). 
 
+In fact, Nextflow orchestrates, in a transparent fashion, the flow of the pipeline by wrapping and executing each step using the docker run command. Thus, Nextflow lies *outside* the container, that is responsible for instantiating. 
 
+You can find more information about Docker containers and Nextflow [here](https://www.nextflow.io/docs/latest/docker.html?highlight=docker).
