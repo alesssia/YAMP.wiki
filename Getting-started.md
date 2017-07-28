@@ -21,7 +21,7 @@ Notably, MetaPhlAn2, QIIME, and HUMAnN2 are also available in [bioconda](https:/
 conda install -c bioconda  metaphlan2=2.6.0 qiime=1.9.1 humann2=0.9.9
 ```
 
-If you can't or do not know how to install these tools, you can use the Docker container that has been made available with the YAMP pipeline. You can find more information on Docker on this tutorial on [[How to use Docker|How to use Docker]]. Please note that to use the Docker container, Docker ([https://www.docker.com](https://www.docker.com)) should be installed!
+If you can't or do not know how to install these tools, you can use the Docker container that has been made available with the YAMP pipeline. You can find more information on Docker on this tutorial on [[How to use Docker|How to use Docker]]. Please note that to use the Docker container, Docker ([https://www.docker.com](https://www.docker.com)) should be installed and that Nextflow should be installed independently as explained [here](https://www.nextflow.io/docs/latest/getstarted.html).
 
 
 ## Other requirements
