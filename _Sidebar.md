@@ -1,6 +1,7 @@
 **Getting started**
 * [[The YAMP workflow|The YAMP workflow]]
 * [[Getting started|Getting started]]
+* [[Folders layout example|Folders layout example]]
 
 **Tutorials**
 * [[How to run YAMP|How to run YAMP]]

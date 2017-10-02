@@ -10,7 +10,7 @@ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR011/ERR011089/ERR011089_1.fastq.gz
 wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR011/ERR011089/ERR011089_2.fastq.gz
 ```
 
-You will also need to have access to a set of databases that are queried during the YAMP execution, as explained in [[Getting started|Getting started]] page.
+You will also need to have access to a set of databases that are queried during the YAMP execution, as explained in [[Getting started|Getting started]] page. The folders layout used in this tutorial can be find [[here|Folders layout example]]].
 
 
 ## Set the parameters in `nextflow.config`
@@ -54,8 +54,8 @@ Please note that the other processes' specifications, namely running time, CPU a
 If you want to run YAMP in a local machine, simply comment both lines:
 
 ```	
-#executor = 'pbs'
-#queue = 'metagenome'
+// executor = 'pbs'
+// queue = 'metagenome'
 ```
 
 and perhaps change the memory/threads/CPU requirements!
@@ -66,7 +66,7 @@ and perhaps change the memory/threads/CPU requirements!
 We can now run YAMP with the following command:
 
 ```
-nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz
+nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_2.fastq.gz
  --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete
 ```
 

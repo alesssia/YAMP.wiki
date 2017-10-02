@@ -21,8 +21,10 @@ Notably, MetaPhlAn2, QIIME, and HUMAnN2 are also available in [bioconda](https:/
 conda install -c bioconda  metaphlan2=2.6.0 qiime=1.9.1 humann2=0.9.9
 ```
 
-If you can't or do not know how to install these tools, you can use the Docker container that has been made available with the YAMP pipeline. You can find more information on Docker on this tutorial on [[How to use Docker|How to use Docker]]. Please note that to use the Docker container, Docker ([https://www.docker.com](https://www.docker.com)) should be installed and that Nextflow should be installed independently as explained [here](https://www.nextflow.io/docs/latest/getstarted.html).
+If you can't or do not know how to install these tools, you can use the Docker container that has been made available with the YAMP pipeline. You can find more information on Docker on this tutorial on [[How to use Docker|How to use Docker]]. 
 
+Please note that to use the Docker container, both Docker ([https://www.docker.com](https://www.docker.com)) and Nextflow should be installed independently as explained [here](https://docs.docker.com/engine/installation/) and [here](https://www.nextflow.io/docs/latest/getstarted.html). 
+Also, Nextflow requires BASH and [Java 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or higher to be installed. Both should be already available in most of the POSIX compatible systems (Linux, Solaris, OS X, etc). However, as of October 2017, the latest release of Java (SE9) introduces some breaking changes in Nextflow, and should not be used (see [here](https://github.com/nextflow-io/nextflow/issues/462) for details). 
 
 ## Other requirements
 
@@ -36,3 +38,4 @@ YAMP requires a set of databases that are queried during its execution. Some of 
 - the ChocoPhlAn and UniRef databases, that can be downloaded directly by HUMAnN2, as explained [here](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-5-download-the-databases);
 - [optional] a phylogenetic tree used by QIIME to compute a set of alpha-diversity measures (see [here](http://qiime.org/scripts/alpha_diversity.html) for details).
 
+You can find an example of the folders layouts [[here|Folders layout example]]].
