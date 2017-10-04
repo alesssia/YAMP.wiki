@@ -33,13 +33,6 @@ uniref="./resources/uniref/uniref90"
 
 We are using paired-end reads, so we do not modify the `librarylayout = "paired"` parameter (if using single-end reads, this to have been set to `single`); we also want to perform the de-duplicatiion step, so we keep `dedup = true`. We are not interested in evaluating diversity measure based on the phylogenetic tree, so we specify `treepath = "null"`. Also, we do not want to keep either the QC nor the MetaPhlAn2 and HUMAnN2 temporary files (that are usually huge) and so we set both `keepQCtmpfile = false` and `keepCCtmpfile = false`. We will keep the default parameter for trimming and decontamination, that are already specified in the configuration file. 
 
-We suggest using 4 threads to speed up the computation and at least 24GB of RAM, in order to be able to run the decontamination step with large genomes, that is, to set the following parameters:
-
-```
-threads=4
-maxmemory=24G
-```
-
 Due to the high memory request, we decide to use our HPC facility, that uses a PBS scheduler, and our dedicated queue, so we set:
 
 ```	
