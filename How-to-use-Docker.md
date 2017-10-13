@@ -4,7 +4,7 @@ Please note that this tutorial refers to the Example we used in the [[How to run
 
 ## Pull or build the image
 
-To use the software made available through the Docker container, you could either pull the pre-built image from [DockerHub](https://hub.docker.com/r/alesssia/yampdocker/), using the following command:
+To use the software made available through the Docker container, you could either pull the pre-built image from [DockerHub](https://hub.docker.com/r/alesssia/yampdocker/), using the following command (suggested):
 
 ```
 docker pull alesssia/yampdocker
@@ -21,7 +21,7 @@ Done, now it is time to run YAMP with Docker!
 
 ## Run YAMP with Docker
 
-Regardless of the way you got your Docker image, it can be used by YAMP by adding the adding the `-with-docker` option followed by the image name (`yampdocker`), that is, the following command:
+Regardless of the way you got your Docker image, it can be used by YAMP by adding the `-with-docker` option followed by the image name (`yampdocker`), that is, the following command:
 
 ```
 nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker yampdocker
@@ -35,7 +35,15 @@ So, to run YAMP with Docker on the example presented in the [[How to run YAMP|Ho
 nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete -with-docker yampdocker 
 ```
 
+Alternatively, you can set the following parameters into the `nextflow.config` file:
+
+```
+docker.enabled = true
+process.container = 'alesssia/yampdocker:latest'
+```
+
 Simple, isn't it?
+
 
 ## A word of caution
 
@@ -43,4 +51,10 @@ Nextflow is not included in the Docker image and should be installed independent
 
 In fact, Nextflow orchestrates, in a transparent fashion, the flow of the pipeline by wrapping and executing each step using the docker run command. Thus, Nextflow lies *outside* the container, that is responsible for instantiating. 
 
-You can find more information about Docker containers and Nextflow [here](https://www.nextflow.io/docs/latest/docker.html?highlight=docker).
+You can find more information about Docker containers and Nextflow [here](https://www.nextflow.io/docs/latest/docker.html).
+
+
+## Docker image and Singularity
+
+Since [Singularity v2.3](http://singularity.lbl.gov/release-2-3), it is possible to create a Singularity container from a Docker image. However, with Nextflow it is even simpler, because you don't need to build a Singularity container at all, as explained in the [[How to use Singularity|How to use Singularity]] tutorial.
+
