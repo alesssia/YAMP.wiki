@@ -1,4 +1,4 @@
-This page describes how the folder are structured in the [[How to run YAMP|How to run YAMP]] tutorial, and can be mirrored in your analysis.
+This page describes how the folder are structured in the [[How to run YAMP|How to run YAMP]] tutorial, and can be mirrored in your analysis. 
 
 ## Folder layout
 
@@ -58,4 +58,19 @@ When using YAMP on your analysis, please note that:
 * the `bowtie2db` folder does not need to be downloaded and the one available within the MetaPhlAn2 installation can be used instead (this is used here for the sake of the example);
 * the `adapters.fa`, `phix174_ill.ref.fa.gz` and  `sequencing_artifacts.fa.gz` do not need to be downloaded and those available within the BBmap installation can be used instead (these are used here for the sake of the example);
 * the `ref` folder and subfolders will be generated automatically when the file of the contaminant genomes (`hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz`) is indexed by BBMap (see [[Getting started|Getting started]]). 
+
+If you want to use these data, we have generated a data file which includes them all. You can download it either from Zenodo ([https://zenodo.org/record/1068229#.Wh7a3rTQqL4](https://zenodo.org/record/1068229#.Wh7a3rTQqL4)), or using the following command:
+
+```
+wget https://zenodo.org/record/1068229/files/YAMP_resources_20171128.tar.gz
+```
+
+**Please note that the size of this compressed data file is 16.7 GB.** 
+
+Please also note that, before running YAMP, the FASTA file describing the human (contaminating) genome should be indexed with the following command:
+
+```
+bbmap.sh -Xmx24G ref=hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz
+```
+
 
