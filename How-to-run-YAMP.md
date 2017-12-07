@@ -126,7 +126,7 @@ MetaHit_ERR011089_HUMAnN2.log
 Meta_HIT_ERR011089.log
 ```
 
-respectively.
+respectively. The YAMP log (`Meta_HIT_ERR011089.log`) is described in detail in the [[How to read the logs|How to read the logs]] tutorial.
 
 If we had decided to keep the QC temporary files, we would have obtained six additional files. Two of them, 
 
