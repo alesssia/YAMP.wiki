@@ -1,4 +1,4 @@
-Using YAMP with Docker is very simple, but getting the Docker image requires an extra independent step that should be performed (once) on each machine you will use to run YAMP.  
+There are two approaches for using YAMP with Docker: either by pulling or building the Docker image (which requires an extra independent step that should be performed once on each machine you will use to run YAMP, see next Section), or by asking Nextflow to fetch the image for you.
 
 Please note that this tutorial refers to the Example we used in the [[How to run YAMP|How to run YAMP]] tutorial and that you need to have [Docker](https://www.docker.com) installed.
 
@@ -21,7 +21,7 @@ Done, now it is time to run YAMP with Docker!
 
 ## Run YAMP with Docker
 
-Regardless of the way you got your Docker image, it can be used by YAMP by adding the `-with-docker` option followed by the image name (`yampdocker`), that is, the following command:
+If you pulled or built the Docker image, you can use it by adding the `-with-docker` option followed by the image name (`yampdocker`), that is, with the following command:
 
 ```
 nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker yampdocker
@@ -33,6 +33,12 @@ So, to run YAMP with Docker on the example presented in the [[How to run YAMP|Ho
 
 ```
 nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete -with-docker yampdocker 
+```
+
+If you decided to let Nextflow fetch the image for you, it is even simpler: don't do anything and just add the location of the Docker container (docker://alessia/yampdocker) as parameters for `-with-docker`, that is, run the following command:
+
+```
+nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker docker://alessia/yampdocker
 ```
 
 Alternatively, you can set the following parameters into the `nextflow.config` file:
