@@ -35,10 +35,10 @@ So, to run YAMP with Docker on the example presented in the [[How to run YAMP|Ho
 nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete -with-docker yampdocker 
 ```
 
-If you decided to let Nextflow fetch the image for you, it is even simpler: don't do anything and just add the location of the Docker container (docker://alessia/yampdocker) as parameters for `-with-docker`, that is, run the following command:
+If you decided to let Nextflow fetch the image for you, it is even simpler: don't do anything and just add the location of the Docker container (docker://alesssia/yampdocker) as parameters for `-with-docker`, that is, run the following command:
 
 ```
-nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker docker://alessia/yampdocker
+nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker docker://alesssia/yampdocker
 ```
 
 Alternatively, you can set the following parameters into the `nextflow.config` file:

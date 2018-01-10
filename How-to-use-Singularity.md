@@ -4,10 +4,10 @@ Please note that this tutorial refers to the Example we used in the [[How to run
 
 ## Run YAMP with Singularity
 
-YAMP can use a Docker image with Singularity by adding the `--with-singularity` option followed by the image path (`--with-singularity docker://alessia/yampdocker`), that is, the following command:
+YAMP can use a Docker image with Singularity by adding the `--with-singularity` option followed by the image path (`--with-singularity docker://alesssia/yampdocker`), that is, the following command:
 
 ```
-nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE --with-singularity docker://alessia/yampdocker
+nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE --with-singularity docker://alesssia/yampdocker
 ```
 
 where `R1` and `R2` represent the path to the raw data (two compressed FASTQ file), `mysample` is a prefix that will be used to label all the resulting files, `outputdir` is the directory where the results will be stored, and `MODE` is any of the following: < QC, characterisation, complete >.
@@ -15,14 +15,14 @@ where `R1` and `R2` represent the path to the raw data (two compressed FASTQ fil
 So, to run YAMP with Singularity on the example presented in the [[How to run YAMP|How to run YAMP]]) tutorial, one should run: 
 
 ```
-nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete --with-singularity docker://alessia/yampdocker 
+nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete --with-singularity docker://alesssia/yampdocker 
 ```
 
 Alternatively, you can set the following parameters into the `nextflow.config` file:
 
 ```
 singularity.enabled = true
-process.container = docker://alessia/yampdocker
+process.container = docker://alesssia/yampdocker
 ```
 
 Simple, isn't it?
@@ -33,7 +33,7 @@ Simple, isn't it?
 If you want to pull the Singularity image for YAMP, you can use the following command:
 
 ```
-singularity pull docker://alessia/yampdocker
+singularity pull docker://alesssia/yampdocker
 ```
 
 Please note that this is not necessary when running YAMP!
