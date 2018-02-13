@@ -48,8 +48,9 @@ This page describes how the folder are structured in the [[How to run YAMP|How t
 				└──  scaffolds.txt				
 				└──  summary.txt												
     └── sequencing_artifacts.fa.gz
-    └── uniref90
-		└── uniref90_annotated.1.1.dmnd
+    └── uniref
+		└── uniref90
+			└── uniref90_annotated.1.1.dmnd
 ```
 
 ## Note

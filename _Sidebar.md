@@ -2,6 +2,9 @@
 * [[The YAMP workflow|The YAMP workflow]]
 * [[Getting started|Getting started]]
 
+**Tips and Tricks**
+* [[Troubleshooting|Troubleshooting]]
+* [[Folders layout example|Folders layout example]]
 
 **Tutorials**
 * [[How to run YAMP|How to run YAMP]]
@@ -13,4 +16,3 @@
 * [[Single- vs paired-end reads|Single- vs paired-end reads]]
 
 
-* [[Folders layout example|Folders layout example]]
