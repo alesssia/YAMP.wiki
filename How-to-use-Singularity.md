@@ -22,7 +22,7 @@ Alternatively, you can set the following parameters into the `nextflow.config` f
 
 ```
 singularity.enabled = true
-process.container = docker://alesssia/yampdocker
+process.container = "docker://alesssia/yampdocker"
 ```
 
 Simple, isn't it?
