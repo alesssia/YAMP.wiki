@@ -7,4 +7,4 @@ Please report any issue using the [GitHub platform](https://github.com/alesssia/
 	 2. substitute the `sequencing_artifacts.fa` file you found in the Zenodo archive with that made available with your (newest) BBmap version (you can find it in the BBmap archive, downloadable [here](https://sourceforge.net/projects/bbmap/)),
 	 3. edit the `sequencing_artifacts.fa` file using the BBmap command `fixjunk` (or remove the offending `P`)
 	 
-  Thanks again to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/6)) 
+  Thanks again to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/6) 
