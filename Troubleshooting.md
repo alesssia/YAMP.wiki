@@ -8,3 +8,10 @@ Please report any issue using the [GitHub platform](https://github.com/alesssia/
 	 3. edit the `sequencing_artifacts.fa` file using the BBmap command `fixjunk` (or remove the offending `P`)
 	 
   Thanks again to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/6) 
+* If you get this error:
+  ```
+  Command error:
+  WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+  touch: cannot touch ‘.command.trace’: Permission denied
+  ```
+  please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file (Thanks to [wangdatou2009](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
