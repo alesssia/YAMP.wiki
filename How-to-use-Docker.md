@@ -21,18 +21,18 @@ Done, now it is time to run YAMP with Docker!
 
 ## Run YAMP with Docker
 
-If you pulled or built the Docker image, you can use it by adding the `-with-docker` option followed by the image name (`yampdocker`), that is, with the following command:
+If you pulled or built the Docker image, you can use it by adding the `-with-docker` option followed by the image name (`alesssia/yampdocker`, if pulled, or `yampdocker`, if built), that is, with the following command, which assumes a pulled image:
 
 ```
-nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker yampdocker
+nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE -with-docker alesssia/yampdocker
 ```
 
 where `R1` and `R2` represent the path to the raw data (two compressed FASTQ file), `mysample` is a prefix that will be used to label all the resulting files, `outputdir` is the directory where the results will be stored, and `MODE` is any of the following: < QC, characterisation, complete >.
 
-So, to run YAMP with Docker on the example presented in the [[How to run YAMP|How to run YAMP]]) tutorial, one should run: 
+So, to run YAMP with Docker on the example presented in the [[How to run YAMP|How to run YAMP]]) tutorial, one should run (again assuming a pulled image): 
 
 ```
-nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete -with-docker yampdocker 
+nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete -with-docker alesssia/yampdocker 
 ```
 
 If you decided to let Nextflow fetch the image for you, it is even simpler: don't do anything and just add the location of the Docker container (docker://alesssia/yampdocker) as parameters for `-with-docker`, that is, run the following command:
@@ -63,4 +63,18 @@ You can find more information about Docker containers and Nextflow [here](https:
 ## Docker image and Singularity
 
 Since [Singularity v2.3](http://singularity.lbl.gov/release-2-3), it is possible to create a Singularity container from a Docker image. However, with Nextflow it is even simpler, because you don't need to build a Singularity container at all, as explained in the [[How to use Singularity|How to use Singularity]] tutorial.
+
+
+## Troubleshooting
+
+If you get this error:
+
+```
+Command error:
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+touch: cannot touch ‘.command.trace’: Permission denied
+```
+
+please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file (thanks to [wangdatou200](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
+
 
