@@ -14,7 +14,7 @@
 * [[How to run YAMP with QC'ed reads|How to run YAMP with QC'ed reads]]
 * [[How to use Docker|How to use Docker]]
 * [[How to use Singularity|How to use Singularity]]
-* [[|Multi-image scenario|Multi-image scenario]]
+* [[Multi-image scenario|Multi-image scenario]]
 * [[How to run YAMP on a HPC|How to run YAMP on a HPC]]
 * [[How to use AWS Batch|How to use AWS Batch]]
 
