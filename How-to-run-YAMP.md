@@ -1,5 +1,6 @@
 This tutorial aims at explaining, step by step, how to set the YAMP parameters and how to run it. It will also describe the output files. Please note that the parameters used in this tutorial are those you will find in your `nextflow.config` file!
 
+In a hurry? Look at the [[TL;DR |TL;DR]]!
 
 ## Download the data
 
@@ -10,7 +11,7 @@ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR011/ERR011089/ERR011089_1.fastq.gz
 wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR011/ERR011089/ERR011089_2.fastq.gz
 ```
 
-You will also need to have access to a set of databases that are queried during the YAMP execution, as explained in [[Getting started|Getting started]] page. The folders layout used in this tutorial can be find [[here|Folders layout example]].
+You will also need to have access to a set of databases that are queried during the YAMP execution, as explained in [[Getting started|Getting started]] page. The folders layout used in this tutorial can be find [[here|Folders layout example]]. Please note that the layout there specified is only an example: you can use any layout you wish and specify the resource paths as described in the following paragraph.
 
 
 ## Set the parameters in `nextflow.config`

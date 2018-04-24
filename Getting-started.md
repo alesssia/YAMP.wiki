@@ -2,11 +2,18 @@ Before running YAMP you need to check whether all the required additional tools 
 
 ## Dependencies
 
-YAMP requires several additional tools to work properly, and all of them should be in the system path with execute and read permission.
+To run YAMP you will need to install Nextflow (version 0.26.x or higher), as explained [here](https://www.nextflow.io/docs/latest/getstarted.html). Please note that Nextflow requires BASH and [Java 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or higher to be installed. Both should be already available in most of the POSIX compatible systems (Linux, Solaris, OS X, etc). However, as of October 2017, the latest release of Java (SE9) introduces some breaking changes in Nextflow, and should not be used (see [here](https://github.com/nextflow-io/nextflow/issues/462) for details). 
+
+If you are using the containerised version of YAMP (as we strongly suggest), you will should also install [Docker](https://www.docker.com) or [Singularity](http://singularity.lbl.gov/), as explained [here](https://docs.docker.com/engine/installation/) and [here](http://singularity.lbl.gov/docs-installation), respectively.
+In fact, Nextflow orchestrates, in a transparent fashion, the flow of the pipeline by wrapping and executing each step using the Docker/Singularity run command. Thus, Nextflow lies *outside* the container, that is responsible for instantiating. 
+You can find more information about Docker/Singularity containers and Nextflow [here](https://www.nextflow.io/docs/latest/docker.html) and [here](https://www.nextflow.io/docs/latest/singularity.html), respectively.
+
+Once you have either Docker or Singularity up and running, you will not need to install anything additional tools, since all the pieces of software are already available in the Docker container released with YAMP pipeline, and that you can find on [DockerHub](https://hub.docker.com/r/alesssia/yampdocker/). You can find more information on the [[How to use Docker|How to use Docker]] and [[How to use Singularity|How to use Singularity]] tutorials.
+
+**For expert users only.** 
+If you do not want to use the containerised version of YAMP, you will need to install several additional tools for YAMP to work properly, and all of them should either be in the system path with execute and read permission, or made available within a multi-image scenario as the one we describe in the [[multi-image scenario tutorial|multi image scenario]]] tutorial.
 
 The list of tools that should be available includes:
-
-- Nextflow ([https://github.com/nextflow-io/nextflow](https://github.com/nextflow-io/nextflow))
 - fastQC v0.11.2+ ([http://www.bioinformatics.babraham.ac.uk/projects/fastqc](http://www.bioinformatics.babraham.ac.uk/projects/fastqc))
 - BBmap v36.92+ ([https://sourceforge.net/projects/bbmap](http://www.bioinformatics.babraham.ac.uk/projects/fastqc))
 - Samtools v1.3.1 ([http://samtools.sourceforge.net](http://samtools.sourceforge.net))
@@ -21,10 +28,6 @@ Notably, MetaPhlAn2, QIIME, and HUMAnN2 are also available in [bioconda](https:/
 conda install -c bioconda  metaphlan2=2.6.0 qiime=1.9.1 humann2=0.9.9
 ```
 
-If you can't or do not know how to install these tools, you can use the Docker container that has been made available with the YAMP pipeline. You can find more information on Docker on this tutorial on [[How to use Docker|How to use Docker]]. 
-
-Please note that to use the Docker container, both Docker ([https://www.docker.com](https://www.docker.com)) and Nextflow should be installed independently as explained [here](https://docs.docker.com/engine/installation/) and [here](https://www.nextflow.io/docs/latest/getstarted.html). 
-Also, Nextflow requires BASH and [Java 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or higher to be installed. Both should be already available in most of the POSIX compatible systems (Linux, Solaris, OS X, etc). However, as of October 2017, the latest release of Java (SE9) introduces some breaking changes in Nextflow, and should not be used (see [here](https://github.com/nextflow-io/nextflow/issues/462) for details). 
 
 ## Other requirements
 
@@ -38,7 +41,8 @@ YAMP requires a set of databases that are queried during its execution. Some of 
 - the ChocoPhlAn and UniRef databases, that can be downloaded directly by HUMAnN2, as explained [here](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-5-download-the-databases);
 - [optional] a phylogenetic tree used by QIIME to compute a set of alpha-diversity measures (see [here](http://qiime.org/scripts/alpha_diversity.html) for details).
 
-You can find an example of the folders layouts [[here|Folders layout example]]].
+You can find an example of the folders layouts [[here|Folders layout example]]. 
+Please note that this layout is only an example: you can use any layout you wish and specify the resource paths in the `nextflow.config` file. The [[How to run YAMP|How to run YAMP]] tutorial will explain you how to edit the configuration file.  
 
 You can also download all these files (please note that it might be necessary to edit this file list according to the analysis at hand) either from Zenodo ([https://zenodo.org/record/1068229#.Wh7a3rTQqL4](https://zenodo.org/record/1068229#.Wh7a3rTQqL4)), or using the following command:
 

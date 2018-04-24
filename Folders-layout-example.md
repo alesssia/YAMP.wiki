@@ -1,4 +1,6 @@
 This page describes how the folder are structured in the [[How to run YAMP|How to run YAMP]] tutorial, and can be mirrored in your analysis. 
+However, we would like to stress that this layout is only an example: you can use any layout you wish and specify the resource paths in the `nextflow.config` file. The [[How to run YAMP|How to run YAMP]] tutorial will explain you how to edit the configuration file.  
+
 
 ## Folder layout
 
