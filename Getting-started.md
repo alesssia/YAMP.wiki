@@ -8,10 +8,10 @@ If you are using the containerised version of YAMP (as we strongly suggest), you
 In fact, Nextflow orchestrates, in a transparent fashion, the flow of the pipeline by wrapping and executing each step using the Docker/Singularity run command. Thus, Nextflow lies *outside* the container, that is responsible for instantiating. 
 You can find more information about Docker/Singularity containers and Nextflow [here](https://www.nextflow.io/docs/latest/docker.html) and [here](https://www.nextflow.io/docs/latest/singularity.html), respectively.
 
-Once you have either Docker or Singularity up and running, you will not need to install anything additional tools, since all the pieces of software are already available in the Docker container released with YAMP pipeline, and that you can find on [DockerHub](https://hub.docker.com/r/alesssia/yampdocker/). You can find more information on the [[How to use Docker|How to use Docker]] and [[How to use Singularity|How to use Singularity] tutorials.
+Once you have either Docker or Singularity up and running, you will not need to install anything additional tools, since all the pieces of software are already available in the Docker container released with YAMP pipeline, and that you can find on [DockerHub](https://hub.docker.com/r/alesssia/yampdocker/). You can find more information on the [[How to use Docker|How to use Docker]] and [[How to use Singularity|How to use Singularity]] tutorials.
 
 **For expert users only.** 
-If you do not want to use the containerised version of YAMP, you will need to install several additional tools for YAMP to work properly, and all of them should either be in the system path with execute and read permission, or made available within a multi-image scenario as the one we describe in the [[multi-image scenario tutorial|multi image scenario]]] tutorial.
+If you do not want to use the containerised version of YAMP, you will need to install several additional tools for YAMP to work properly, and all of them should either be in the system path with execute and read permission, or made available within a multi-image scenario as the one we describe in the [[multi-image scenario tutorial|multi image scenario]] tutorial.
 
 The list of tools that should be available includes:
 - fastQC v0.11.2+ ([http://www.bioinformatics.babraham.ac.uk/projects/fastqc](http://www.bioinformatics.babraham.ac.uk/projects/fastqc))
