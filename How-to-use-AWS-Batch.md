@@ -63,8 +63,8 @@ aws.region = 'eu-west-1'
 
 Remember to delete/comment/overwrite the default executor and queue:
 ```	
-executor = 'pbs'
-queue = 'metagenome'
+//executor = 'pbs'
+//queue = 'metagenome'
 ```
 and perhaps tune the memory/threads/CPU requirements. 
 
