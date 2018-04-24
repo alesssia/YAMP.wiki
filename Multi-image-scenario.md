@@ -6,7 +6,7 @@ In this tutorial, we will discuss about the configuration file and its scopes. P
 
 ## Before starting
 
-* A multi-image scenario is suggested only to expert users. We have provided all the tools needed by YAMP within a single container ([yampdocker](https://hub.docker.com/r/alesssia/yampdocker/), tutorials [here|How to use Docker]] and [[here|How to use Singularity]]).
+* A multi-image scenario is suggested only to expert users. We have provided all the tools needed by YAMP within a single container ([yampdocker](https://hub.docker.com/r/alesssia/yampdocker/), tutorials [[here|How to use Docker]] and [[here|How to use Singularity]]).
 * In this tutorial, we will use the [BioContainer](https://biocontainers.pro) technology but any containerised solution (*e.g.*, those based on [Docker](https://www.docker.com), [Singularity](http://singularity.lbl.gov/), [BioShadock](https://docker-ui.genouest.org/app/#/)) can be employed. 
 * Please note that the BBmap, MetaPhlAn2, QIIME, and HUMAnN2 BioContainers **do not allow pulling the image using default tag "latest"**. This tutorial uses the most recent tag at the time of writing, however, users using the BioContainer-based multi-image scenario should check on the [BioContainer registry](http://biocontainers.pro/registry/#/) for the latest (compatible) image.
 * Ah, you will not need to pull the containers. Nextflow will pull it for you the first time you call YAMP!
@@ -31,7 +31,7 @@ For instance, to use the FastQC container image [provided via BioContainer](http
 
 	$qualityAssessment
 	{
-		container="biocontainers/fastqc"
+	    container="biocontainers/fastqc"
 	    time =  '15m'
 	    cpus = 4
 	    memory = '8 GB'
@@ -41,11 +41,11 @@ For instance, to use the FastQC container image [provided via BioContainer](http
  
 
 
-Analogously, to specify the [BBmap BioContainer image]((https://biocontainers.pro/registry/#/showImages?domain=quay&repository=bbmap&starred=false&modified=09%2F01%2F2018) you should edit the `dedup`, `trim`, and `decontaminate` process definition to include it, as
+Analogously, to specify the [BBmap BioContainer image](https://biocontainers.pro/registry/#/showImages?domain=quay&repository=bbmap&starred=false&modified=09%2F01%2F2018) you should edit the `dedup`, `trim`, and `decontaminate` process definition to include it, as
 
 	$dedup
 	{
-		container="quay.io/biocontainers/bbmap:37.10--0"
+	    container="quay.io/biocontainers/bbmap:37.10--0"
 	    time =  '1h'
 	    cpus = 6
 	    memory = '32 GB'
@@ -54,7 +54,7 @@ Analogously, to specify the [BBmap BioContainer image]((https://biocontainers.pr
 
 	$trim
 	{
-		container="quay.io/biocontainers/bbmap:37.10--0"
+	    container="quay.io/biocontainers/bbmap:37.10--0"
 	    time =  '1h'
 	    cpus = 4
 	    memory = '32 GB'
@@ -63,7 +63,7 @@ Analogously, to specify the [BBmap BioContainer image]((https://biocontainers.pr
 
 	$decontaminate
 	{
-		container="quay.io/biocontainers/bbmap:37.10--0"
+	    container="quay.io/biocontainers/bbmap:37.10--0"
 	    time =  '3h'
 	    cpus = 6
 	    memory = '32 GB'
@@ -75,7 +75,7 @@ Finally, for using MetaPhlAn2, QIIME, and HUMAnN2 you should edit the `profileTa
 
 	$profileTaxa
 	{
-		container="quay.io/biocontainers/metaphlan2:2.5.0--py27_0"
+	    container="quay.io/biocontainers/metaphlan2:2.5.0--py27_0"
 	    time =  '1h'
 	    cpus = 4
 	    memory = '32 GB'
@@ -84,7 +84,7 @@ Finally, for using MetaPhlAn2, QIIME, and HUMAnN2 you should edit the `profileTa
 
 	$alphaDiversity
 	{
-		container="quay.io/biocontainers/qiime:1.9.1--np112py27_1"
+	    container="quay.io/biocontainers/qiime:1.9.1--np112py27_1"
 	    time =  '15m'
 	    cpus = 1
 	    memory = '4 GB'
@@ -93,7 +93,7 @@ Finally, for using MetaPhlAn2, QIIME, and HUMAnN2 you should edit the `profileTa
 
 	$profileFunction
 	{
-		container="quay.io/biocontainers/humann2:0.9.9--py27_1"
+	    container="quay.io/biocontainers/humann2:0.9.9--py27_1"
 	    time =  '12h'
 	    cpus = 4
 	    memory = '32 GB'
