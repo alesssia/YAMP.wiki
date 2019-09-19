@@ -14,4 +14,12 @@ Please report any issue using the [GitHub platform](https://github.com/alesssia/
   WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
   touch: cannot touch ‘.command.trace’: Permission denied
   ```
-  please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file (Thanks to [wangdatou2009](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
+  please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file. Thanks to [wangdatou2009](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
+* When running on AWSbacth, YAMP may fail when reaching the `alphaDiversity` step due to a missing file, prompting the following message:
+  ```
+  Caused by:
+    Can't stage file file:///efs/yamp/tests/batch/null -- file does not exis
+  ```
+  To solve this you should edit the `YAMP.nf` file as described [here](https://github.com/alesssia/YAMP/issues/14) by [Gil Freund](https://github.com/gilfreund), who spot and fixed the issue. Thanks Gil!
+  
+  
