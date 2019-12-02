@@ -50,9 +50,10 @@ However, we would like to stress that this layout is only an example: you can us
 				└──  scaffolds.txt				
 				└──  summary.txt												
     └── sequencing_artifacts.fa.gz
-    └── uniref
-		└── uniref90
-			└── uniref90_annotated.1.1.dmnd
+    └── uniref50
+		└── uniref50_annotated.1.1.dmnd
+    └── uniref90
+		└── uniref90_annotated.1.1.dmnd
 ```
 
 ## Note
