@@ -1,58 +1,154 @@
-This tutorial aims at explaining, step by step, how to set the YAMP parameters and how to run it. It will also describe the output files. Please note that the parameters used in this tutorial are those you will find in your `nextflow.config` file!
+This tutorial explains how to set the YAMP parameters and how to run it using Docker, and describes the output files. 
+It requires a recent personal computer to run.
 
-In a hurry? Look at the [[TL;DR |TL;DR]]!
-
-## Download the data
-
-We will use here a sample from the [MetaHIT's project](https://www.ebi.ac.uk/metagenomics/projects/ERP000108). The FASTQ paired-end raw data can be downloaded by running the following commands from the terminal window:
+Please note that the parameters used in this tutorial are those you will find in the `./conf/test.config` file, and its results can be replicated using the following command:
 
 ```
-wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR011/ERR011089/ERR011089_1.fastq.gz
-wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR011/ERR011089/ERR011089_2.fastq.gz
+nextflow run YAMP.nf -profile test,docker
 ```
 
-You will also need to have access to a set of databases that are queried during the YAMP execution, as explained in [[Getting started|Getting started]] page. The folders layout used in this tutorial can be find [[here|Folders layout example]]. Please note that the layout there specified is only an example: you can use any layout you wish and specify the resource paths as described in the following paragraph.
+All paths are relative to the YAMP repository, and the folder layout is described [[here|Folders layout]].
 
 
-## Set the parameters in `nextflow.config`
+## Localise the example data and prepare the running environment!
 
-For the sake of simplicity, we suppose that the raw sequencing files were downloaded in a folder called `data`, located in the repository folder. This folder will also be our output directory. In order to make it clearer that this sample belongs to the MetaHIT's project and has the ID ERR011089, we will use the following prefix while running from the command line: *Meta_HIT_ERR011089*. This parameter is mostly useful when the user would like to assign a human-readable name to the sample, as it can be done using a more meaningful prefix, such as, for instance, *"obese_patient_ID123"*. 
-
-The first step will be to configure the running parameters in `nextflow.config` file. Again for the sake of simplicity, we suppose that required additional databases have been saved in another subfolder of the installation folder, called `resources`, and, thus, we will set the following parameters in the configuration file:
+We will use a small simulated dataset that is available within the YAMP repository. The dataset is located in the `./data/test_data` folder. For this tutorial we will use a paired-end layout, and, more specifically, the following files:
 
 ```
-adapters="./resources/adapter.fa"	
-artifacts="./resources/sequencing_artifacts.fa.gz"
-phix174ill="./resources/phix174_ill.ref.fa.gz"
-refForeingGenome="./resources/"
-mpa_pkl="./resources/bowtie2db/db_v20/mpa_v20_m200.pkl"
-bowtie2db="./resources/bowtie2db/db_v20"
-bowtie2dbfiles="mpa_v20_m200"	
-chocophlan="./resources/chocophlan"
-uniref="./resources/uniref/uniref90"	
+random_ncbi_reads_with_duplicated_and_contaminants_R1.fastq.gz
+random_ncbi_reads_with_duplicated_and_contaminants_R2.fastq.gz
 ```
 
-We are using paired-end reads, so we do not modify the `librarylayout = "paired"` parameter (if using single-end reads, this to have been set to `single`); we also want to perform the de-duplicatiion step, so we keep `dedup = true`. We are not interested in evaluating diversity measure based on the phylogenetic tree, so we specify `treepath = "null"`. Also, we do not want to keep either the QC nor the MetaPhlAn2 and HUMAnN2 temporary files (that are usually huge) and so we set both `keepQCtmpfile = false` and `keepCCtmpfile = false`. We will keep the default parameter for trimming and decontamination, that are already specified in the configuration file. 
+You will also need to have access to a set of databases that are queried during the YAMP execution, as explained in [[Getting started|Getting started]] page. The folders layout used in this tutorial can be found [[here|Folders layout]]. Please note that the layout we are using here is only an example: you can use any layout you wish and specify the resource paths as described in the following paragraphs.
 
-Due to the high memory request, we decide to use our HPC facility, that uses a PBS scheduler, and our dedicated queue, so we set:
+Please also remember to download the MetaPhlAn databases: these are not available within the demo datasets! See [[here|Getting started]] for details (section: *"Notes on the MetaPhlAn databases*").
 
-```	
-executor = 'pbs'
-queue = 'metagenome'
+
+## Set the parameters in your `config` file
+
+For the sake of simplicity, we are going to navigate the `./conf/test.config` file. More information on Nextflow `config` and profiles file are available [[here|How to use Nextflow profiles]].
+
+### Select the output folder and the prefix name
+
+We will be using the `./test` folder as the output directory by setting `outdir` parameters to:
+
+```
+outdir = "$baseDir/tests"
 ```
 
-(more information on how to run YAMP on other HPC systems can be found in the [[How to run YAMP on a HPC|How to run YAMP on a HPC]] tutorial).
+(`$baseDir` is a Nextflow directive).
 
-Please note that the other processes' specifications, namely running time, CPU and memory, have been optimised using our in-house metagenomic dataset, that is composed by about 2000 faecal samples with very different data quality and thus very different requirements. These values may require some tuning, but we are confident that they will cover most of the users' scenarios.
+To make it clearer that this sample is a test sample we will set the `prefix` parameter to *test*:
 
-If you want to run YAMP in a local machine, simply comment both lines:
-
-```	
-// executor = 'pbs'
-// queue = 'metagenome'
+```
+prefix="test"
 ```
 
-and perhaps change the memory/threads/CPU requirements!
+This parameter is mostly useful when the user would like to assign a human-readable name to the sample, for instance, *"treated_patient_ID123"*. 
+
+Both options can be set also when running from the command line, as:
+
+```
+run nextflow YAMP.nf --reads1 random_ncbi_reads_with_duplicated_and_contaminants_R1.fastq.gz 
+   --reads2 random_ncbi_reads_with_duplicated_and_contaminants_R2.fastq.gz 
+   --prefix test --outdir ./tests
+```
+
+### Configure the running parameters
+
+We are using paired-end reads, so we should set the `singleEnd` parameter to `false` (if using single-end reads, this to have been set to `true`). We also want to run YAMP in `complete` mode, that is, we want to run both the QC and the characterisation steps.
+
+To do so, we use the following assignments:
+
+```
+singleEnd = false
+mode = "complete"
+```
+
+The simulated dataset also includes identical duplicates, so we also set the `dedup` parameter to `true`, therefore telling YAMP to perform de-duplication:
+
+```
+dedup = true
+```
+
+Again, both could be specified on the command line, as:
+
+```
+run nextflow YAMP.nf --reads1 random_ncbi_reads_with_duplicated_and_contaminants_R1.fastq.gz 
+   --reads2 random_ncbi_reads_with_duplicated_and_contaminants_R2.fastq.gz 
+   --singleEnd false --mode complete --dedup true
+```
+
+
+We will keep the default parameter for trimming, decontamination, and taxonomic profiling (specified both in './conf/test.config' and `./conf/base.config`):
+
+```
+qin=33             //Input quality offset: 33 (ASCII+33) or 64 (ASCII+64)
+kcontaminants = 23 //Kmer length used for finding contaminants	
+phred = 10         //regions with average quality BELOW this will be trimmed 
+minlength = 60     //reads shorter than this after trimming will be discarded
+mink = 11          //shorter kmers at read tips to look for 
+hdist = 1          //maximum Hamming distance for ref kmers            
+	
+mind = 0.95        //Approximate minimum alignment identity to look for
+maxindel = 3       //longest indel to look for
+bwr=0.16           //restrict alignment band to this
+
+bt2options="very-sensitive" //presets options for BowTie2 (MetaPhlAn)
+```
+
+### Configure the path to the external databases
+
+For the sake of simplicity, we are going to use the demo file provided with YAMP (please remember to download the actual MetaPhlAn files, there is no demo for these!).
+
+We are then going to set the following paths:
+
+```
+artefacts = "$baseDir/assets/data/sequencing_artifacts.fa.gz"
+phix174ill = "$baseDir/assets/data/phix174_ill.ref.fa.gz"
+adapters = "$baseDir/assets/data/adapters.fa"
+
+metaphlan_databases="$baseDir/assets/data/metaphlan_databases/"
+
+chocophlan="$baseDir/assets/demo/chocophlan"
+uniref="$baseDir/assets/demo/uniref"	
+```
+
+We also need to specify a contaminant (pan)genome. In this case, we don't have an already indexed genome available, so we set `foreign_genome` while leaving `foreign_genome_ref` empty:
+
+```
+foreign_genome = "$baseDir/assets/demo/genome.fa" 
+foreign_genome_ref = "" 
+```
+
+If we had the reference genome already indexed, we would have done the opposite:
+
+```
+foreign_genome = "" 
+foreign_genome_ref = "path/to/my/indexed/genome" 
+```
+
+Please remember that using an already indexed genome will potentially save you a lot of time!
+
+
+### Configure the computational  resources
+
+We now need to provide the amount of time, CPUs, and memory required by each analysis step (these are upper limits).
+For instance, let's say we expect our deduplication step to run in no more than 15 minutes given 2 CPUs. We also believe it will not take more than 6GB. We specify this as:
+
+```
+withName: dedup
+{
+	time =  '15m'
+	cpus = 2
+	memory = '6 GB'  
+}	
+```
+where the process name is the one used in the main `YAMP.nf` file.
+
+We provided some standard value for time, CPUs, and memory  Feel free to play with them (they are an overestimate, by the way).
+
+We also provide pre-set values for real-world analysis (in `./conf/base.config`). These values have been optimised using our in-house metagenomic dataset which is composed of about 2000 faecal samples with very different data quality and, thus, very different requirements. These values may require some tuning, but we are confident that they will cover most of the users' scenarios.
 
 
 ## Run YAMP
@@ -60,111 +156,101 @@ and perhaps change the memory/threads/CPU requirements!
 We can now run YAMP with the following command:
 
 ```
-nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_2.fastq.gz
- --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete
+nextflow run YAMP.nf -reads1 random_ncbi_reads_with_duplicated_and_contaminants_R1.fastq.gz 
+   --reads2 random_ncbi_reads_with_duplicated_and_contaminants_R2.fastq.gz 
+   --profile test,docker
 ```
 
-We use mode `complete` because we would like to run the complete pipeline. If we wanted to limit our analysis to the QC steps we should have set `--mode QC`. Is it also possible to run YAMP on externally QC'ed files using `--mode characterisation`, as detailed in the [[How to run YAMP with QC'ed reads|How to run YAMP with QC'ed reads]] tutorial). 
+where the `--profile test,docker` is telling YAMP to use the following profiles (as specified in `nextflow.config`):
+
+```
+test {
+  includeConfig 'conf/test.config'
+}
+
+docker {
+  docker.enabled = true
+  docker.runOptions = '-u \$(id -u):\$(id -g)'
+}
+```  
+
+that is, to use the parameters specified in `.conf/test.config` and to enable the use of Docker containers. You should always provide a profile file. Please read the [[How to use Nextflow profiles|How to use Nextflow profiles]] tutorial for details.
+
+We used mode `complete` because we wanted to run the entire workflow. If we wanted to limit our analysis to the quality control steps, we should have set `--mode QC`. In this case, the command will have been:
+
+```
+nextflow run YAMP.nf -reads1 random_ncbi_reads_with_duplicated_and_contaminants_R1.fastq.gz 
+   --reads2 random_ncbi_reads_with_duplicated_and_contaminants_R2.fastq.gz 
+   --mode QC --profile test,docker
+```
+
+Please note that parameters set on the command line overwrite those specified in the `config` files.
+
+Is it also possible to run YAMP on externally QC'ed files using `--mode characterisation`, as detailed in the [[How to run YAMP with QC'ed reads|How to run YAMP with QC'ed reads]] tutorial. 
+
 
 ## Output files
 
-At the termination of the computation, we will obtain, in the data folder, a subfolder called `Meta_HIT_ERR011089` (that is, as the selected prefix) which contains three sets of files describing, respectively, the results of the quality assessment of the raw data, namely:
+At the termination of the computation, we will obtain, in the `tests` folder, a subfolder called `test` (that is, as the selected prefix) which contains the following files:
 
 ```
-Meta_HIT_ERR011089_R1_fastqc.html
-Meta_HIT_ERR011089_R1_fastqc.zip
-Meta_HIT_ERR011089_R2_fastqc.html
-Meta_HIT_ERR011089_R2_fastqc.zip
+├── fastqc
+│   ├── test_QCd_fastqc.html
+│   ├── test_QCd_fastqc.zip
+│   ├── random_ncbi_reads_with_duplicated_and_contaminants_R1_fastqc.html
+│   ├── random_ncbi_reads_with_duplicated_and_contaminants_R1_fastqc.zip
+│   ├── random_ncbi_reads_with_duplicated_and_contaminants_R2_fastqc.html
+│   └── random_ncbi_reads_with_duplicated_and_contaminants_R2_fastqc.zip
+├── test_alpha_diversity.tsv
+├── test.biom
+├── test_genefamilies.tsv
+├── test_HUMAnN.log
+├── test_metaphlan_bugs_list.tsv
+├── test_multiqc_data_complete
+│   ├── multiqc_data.json
+│   ├── multiqc_fastqc_fastqc_qcd.yaml
+│   ├── multiqc_fastqc_fastqc_raw.yaml
+│   ├── multiqc_general_stats.yaml
+│   ├── multiqc.log
+│   └── multiqc_sources.yaml
+├── test_multiqc_report_complete.html
+├── test_pathabundance.tsv
+├── test_pathcoverage.tsv
+└── test_QCd.fq.gz
 ```
 
-of the trimmed data, namely:
+The `fastqc` folder will include information on the raw and QC'd reads quality as generated by FastQC (this folder will not be present when YAMP is run in `characterisation` mode).
+
+The QC steps will generate a single file `test_QCd.fq.gz` which contains all the reads that survived the quality control.
+
+The taxonomic binning and profiling will return two files: 
 
 ```
-Meta_HIT_ERR011089_trimmed_R1_fastqc.htm
-Meta_HIT_ERR011089_trimmed_R1_fastqc.zip
-Meta_HIT_ERR011089_trimmed_R2_fastqc.htm
-Meta_HIT_ERR011089_trimmed_R2_fastqc.zip
+test_metaphlan_bugs_list.tsv
+test_QCd.fq.gz
 ```
 
-and of the decontaminated data, namely:
+the functional annotation four:
 
 ```
-Meta_HIT_ERR011089_clean_fastqc.html
-Meta_HIT_ERR011089_clean_fastqc.zip. 
+test_genefamilies.tsv
+test_pathabundance.tsv
+test_pathcoverage.tsv
+test_HUMAnN.log
 ```
 
-The script will also return one FASTQ file containing the decontaminated (clean) reads, 
+and the alpha-diversity one:
 
 ```
-Meta_HIT_ERR011089_clean.fq,
-```
-
-the results of the taxonomic profiling and binning, that is
-
-```
-Meta_HIT_ERR011089_metaphlan_bugs_list.tsv
-Meta_HIT_ERR011089.biom
-```
-
-and that of the functional annotation, namely:
-
-```
-MetaHit_ERR011089_genefamilies.tsv
-MetaHit_ERR011089_pathabundance.tsv
-MetaHit_ERR011089_pathcoverage.tsv
-```
-
-as well as the evaluated alpha-diversity:
-
-```
-MetaHit_ERR011089_alpha_diversity.tsv
+test_alpha_diversity.tsv
 ```
   
-Finally, two log files will also be produced, one from the HUMAnN2 computation, and one summarising the pipeline execution:
+Finally, a log file is produced by MultiQC (`test_multiqc_report_complete.html`) while detailed MultiQC information is included in a separated folder (`test_multiqc_data_complete`). More information on the logs can be found [[here|How to read the logs]].
 
-```
-MetaHit_ERR011089_HUMAnN2.log
-Meta_HIT_ERR011089.log
-```
-
-respectively. The YAMP log (`Meta_HIT_ERR011089.log`) is described in detail in the [[How to read the logs|How to read the logs]] tutorial.
-
-If we had decided to keep the QC temporary files, we would have obtained six additional files. Two of them, 
-
-```
-MetaHit_ERR011089_dedupe_R1.fq.gz
-MetaHit_ERR011089_dedupe_R2.fq.gz,
-```
-
-will be the result of the de-duplication step (that is, the deduplicated reads). Three, 
-
-```
-MetaHit_ERR011089_trimmed_R1.fq
-MetaHit_ERR011089_trimmed_R2.fq
-MetaHit_ERR011089_trimmed_singletons.fq
-```
-
-will be the result of the trimming step, where two files represent the trimmed paired-end reads, and one the trimmed singleton reads (that is those reads which lost their mate). Finally, one file will include the reads that have been removed by the decontamination step (that is the contaminated reads):
-
-```
-MetaHit_ERR011089_cont.fq.
-```
-
-If we decided to keep also the MetaPhlAn2 and HUMAnN2 temporary file by setting `keepCCtmpfile = true`, we would have had also the following files:
-
-```
-MetaHit_ERR011089_bt2out.txt (from MetaPhlAn2)
-
-MetaHit_ERR011089_bowtie2_aligned.sam
-MetaHit_ERR011089_bowtie2_aligned.tsv
-MetaHit_ERR011089_bowtie2_unaligned.fa
-MetaHit_ERR011089_diamond_aligned.tsv
-MetaHit_ERR011089_diamond_unaligned.fa
-```
-
-
-Nextflow will also create, in the folder where it has been run, two reports of the used resources, namely `trace.txt` and `timeline.html`, and a working folder, that can be removed with the following command (we suggest to do so since it could be very large):
+Nextflow will also create, in the folder where it has been run, a working folder, that can be removed with the following command (we suggest doing so since it could be very large):
 
 ```
 rm -rf work/
 ```
+
+

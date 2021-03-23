@@ -1,50 +1,34 @@
-Using YAMP with Singularity is very simple, and since [Singularity v2.3](http://singularity.lbl.gov/release-2-3), it is possible to create a Singularity container from a Docker image, as explained below. However, with YAMP and Nextflow is even simpler and you will not need any Singularity container at all! 
+This tutorial explains how to use YAMP with Singularity.
 
-Please note that this tutorial refers to the Example we used in the [[How to run YAMP|How to run YAMP]] tutorial and that you need to have [Singularity](http://singularity.lbl.gov/) installed.
+### YAMP and Singularity
 
-## Run YAMP with Singularity
+YAMP takes advantage of a multi-image scenario. This means that each process will specify which container should be used, along with its version (as explained in the [[Multi image scenario|Multi image scenario]] tutorial).
 
-YAMP can use a Docker image with Singularity by adding the `--with-singularity` option followed by the image path (`--with-singularity docker://alesssia/yampdocker`), that is, the following command:
-
-```
-nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE --with-singularity docker://alesssia/yampdocker
-```
-
-where `R1` and `R2` represent the path to the raw data (two compressed FASTQ file), `mysample` is a prefix that will be used to label all the resulting files, `outputdir` is the directory where the results will be stored, and `MODE` is any of the following: < QC, characterisation, complete >.
-
-So, to run YAMP with Singularity on the example presented in the [[How to run YAMP|How to run YAMP]] tutorial, one should run: 
+YAMP also provides a `singularity` profile that can be used to tell Nextflow to enable the use of Docker, as in the following example:
 
 ```
-nextflow run YAMP.nf --reads1 ./data/ERR011089_1.fastq.gz --reads2 ./data/ERR011089_1.fastq.gz --prefix Meta_HIT_ERR011089 --outdir ./data --mode complete --with-singularity docker://alesssia/yampdocker 
+nextflow run YAMP.nf --reads1 myfile_R1.fq.gz --reads2 myfile_R2.fq.gz --prefix my_sample  
+   --outdir output_folder --mode complete --profile base,singularity
 ```
 
-Alternatively, you can set the following parameters into the `nextflow.config` file:
+The `singularity` profile is defined (along with all the other Nextflow YAMP profiles) in the `nexflow.config` file as follow:
 
 ```
 singularity.enabled = true
-process.container = "docker://alesssia/yampdocker"
 ```
 
-Simple, isn't it?
-
-
-## Pull the image
-
-If you want to pull the Singularity image for YAMP, you can use the following command:
-
-```
-singularity pull docker://alesssia/yampdocker
-```
-
-Please note that this is not necessary when running YAMP!
+More information on YAMP preset profiles and how to create and combine them are available [[here|How to use Nextflow profiles]].
 
 
 ## A word of caution
 
-Nextflow is not included in the Docker/Singularity image and should be installed independently as explained [here](https://www.nextflow.io/docs/latest/getstarted.html). 
+Nextflow should be installed independently as explained [here](https://www.nextflow.io/docs/latest/getstarted.html). 
 
-In fact, Nextflow orchestrates, in a transparent fashion, the flow of the pipeline by wrapping and executing each step using the Singularity run command. Thus, Nextflow lies *outside* the container, that is responsible for instantiating. 
+Nextflow orchestrates, in a transparent fashion, the flow of the pipeline by wrapping and executing each step using the singularity run command. Thus, Nextflow lies *outside* the container, which is responsible for instantiating. 
 
 You can find more information about Singularity containers and Nextflow [here](https://www.nextflow.io/docs/latest/singularity.html).
 
 
+## Retro compatibility
+
+YAMP multi-image scenario and `docker` profile were introduced in version 0.9.5. The `yampdocker` file provided with previous versions is no longer compatible but mostly **outdated** and should not be used. If this is a problem for you, please [open an issue](https://github.com/alesssia/YAMP/issues) and we will try to help.

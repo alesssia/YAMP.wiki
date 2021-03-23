@@ -1,60 +1,84 @@
-Before running YAMP you need to check whether all the required additional tools and databases are available on your system (that is, either on your local machine or on your HPC facility).
+Before running YAMP you need to ensure that all the required tools and databases are available on your system (that is, either on your local machine or HPC facility).
 
 ## Dependencies
 
-To run YAMP you will need to install Nextflow (version 0.26.x or higher), as explained [here](https://www.nextflow.io/docs/latest/getstarted.html). Please note that Nextflow requires BASH and [Java 7](http://www.oracle.com/technetwork/java/javase/downloads/index.html) or higher to be installed. Both should be already available in most of the POSIX compatible systems (Linux, Solaris, OS X, etc). However, as of October 2017, the latest release of Java (SE9) introduces some breaking changes in Nextflow, and should not be used (see [here](https://github.com/nextflow-io/nextflow/issues/462) for details). 
+To run YAMP you will need to install Nextflow  (version 20.10 or higher), as explained [here](https://www.nextflow.io/docs/latest/getstarted.html). Please note that Nextflow requires BASH and [Java 7+](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Both should be already available in most of the POSIX compatible systems (Linux, Solaris, OS X, etc). 
 
-If you are using the containerised version of YAMP (as we strongly suggest), you will should also install [Docker](https://www.docker.com) or [Singularity](http://singularity.lbl.gov/), as explained [here](https://docs.docker.com/engine/installation/) and [here](http://singularity.lbl.gov/docs-installation), respectively.
-In fact, Nextflow orchestrates, in a transparent fashion, the flow of the pipeline by wrapping and executing each step using the Docker/Singularity run command. Thus, Nextflow lies *outside* the container, that is responsible for instantiating. 
-You can find more information about Docker/Singularity containers and Nextflow [here](https://www.nextflow.io/docs/latest/docker.html) and [here](https://www.nextflow.io/docs/latest/singularity.html), respectively.
+If you are using the containerised version of YAMP (as we strongly suggest), you should also install [Docker](https://www.docker.com) or [Singularity](http://singularity.lbl.gov/), as explained [here](https://docs.docker.com/engine/installation/) and [here](http://singularity.lbl.gov/docs-installation), respectively.
 
-Once you have either Docker or Singularity up and running, you will not need to install anything additional tools, since all the pieces of software are already available in the Docker container released with YAMP pipeline, and that you can find on [DockerHub](https://hub.docker.com/r/alesssia/yampdocker/). You can find more information on the [[How to use Docker|How to use Docker]] and [[How to use Singularity|How to use Singularity]] tutorials.
+Once you have either Docker or Singularity up and running, you will not need to install anything additional tools. All the pieces of software are already specified in the YAMP pipeline and will be downloaded during the first run. Please refer to our [[How to use Docker|How to use Docker]] and [[How to use Singularity|How to use Singularity]] tutorials for more details. 
 
-**For expert users only.** 
-If you do not want to use the containerised version of YAMP, you will need to install several additional tools for YAMP to work properly, and all of them should either be in the system path with execute and read permission, or made available within a multi-image scenario as the one we describe in the [[multi-image scenario tutorial|multi image scenario]] tutorial.
+#### For expert users only
+If you do not want to use the containerised version of YAMP, you must install the following pieces of software:
 
-The list of tools that should be available includes:
 - fastQC v0.11.2+ ([http://www.bioinformatics.babraham.ac.uk/projects/fastqc](http://www.bioinformatics.babraham.ac.uk/projects/fastqc))
-- BBmap v36.92+ ([https://sourceforge.net/projects/bbmap](http://www.bioinformatics.babraham.ac.uk/projects/fastqc))
-- Samtools v1.3.1 ([http://samtools.sourceforge.net](http://samtools.sourceforge.net))
-- MetaPhlAn2 v2.0+ ([https://bitbucket.org/biobakery/metaphlan2](https://bitbucket.org/biobakery/metaphlan2))
-- QIIME v1.9.1+ ([http://qiime.org](http://qiime.org))
-- HUMAnN2 v0.9.9+ ([https://bitbucket.org/biobakery/humann2](https://bitbucket.org/biobakery/humann2))
+- BBmap v38.87+ ([https://sourceforge.net/projects/bbmap](https://sourceforge.net/projects/bbmap))
+- Biobakery v3+ ([https://huttenhower.sph.harvard.edu/humann/](https://huttenhower.sph.harvard.edu/humann/))
+- QIIME v2.0+ ([http://qiime.org](http://qiime.org))
+- MultiQC v1.9-1+ ([https://multiqc.info/](https://multiqc.info/))
+
+All of them should be in the system path with execute and read permission.
 
 Following the links, you will find detailed instructions on how to install them, as explained by their developers. 
-Notably, MetaPhlAn2, QIIME, and HUMAnN2 are also available in [bioconda](https://anaconda.org/bioconda/), and can be installed (if you have [anaconda](https://www.continuum.io/downloads) available on the selected machine!) using the following command:
+Notably, many of these tools are also available in [bioconda](https://anaconda.org/bioconda/). 
+
+
+## External databases
+
+YAMP requires a set of databases that are queried during its execution. Some of them are already available with YAMP, others should be automatically downloaded either the first time you use the tool (MetaPhlAn), or using specialised scripts (HUMAnN), or should be created by the user. Specifically, you will need:
+
+- A FASTA file listing the adapter sequences to remove in the trimming step. A basic version is provided in this repository (`./assests/data/adapters.fa`), but please note that this file may need to be customised.
+- Two FASTA file describing synthetic contaminants. Basic versions are provided in this repository (`./assests/data/sequencing_artifacts.fa.gz` and `./assests/data/phix174_ill.ref.fa.gz`), but please note that both may need to be customised.
+- A FASTA file describing the contaminant (pan)genome. This file should be created by the users according to the contaminants present in their dataset. When analysing human metagenomes, we recommend always including the human genome. We suggest downloading the FASTA file provided by Brian Bushnell for removing human contamination, using the instruction available [here](http://seqanswers.com/forums/showthread.php?t=42552) and/or in the [section below](#notes-on-the-contaminant-human-genome). 
+- the BowTie2 database files for MetaPhlAn. These files should be downloaded the first time you run MetaPhlAn. Please refer to their [webpage](https://huttenhower.sph.harvard.edu/metaphlan/) for details, or to the [section below](#notes-on-the-metaphlan-databases) for an alternative approach.
+- the ChocoPhlAn and UniRef databases for HUMAnN. Both can be downloaded directly by HUMAnN. Please refer to their [webpage](https://huttenhower.sph.harvard.edu/humann) for details. 
+
+Please note that we are no longer providing all these files on Zenodo. If this is a problem for you, please [open an issue](https://github.com/alesssia/YAMP/issues) and we will try to help.
+
+We are now providing demo datasets to allow for our tests to run (YAMP v0.9.5+). However, a demo set was not available for MetaPhlAn. Please refer to the [section below](#notes-on-the-metaphlan-databases) for more details. 
+
+
+### Notes on the contaminant human genome
+
+We have made available the FASTA file for removing human contaminant provided by Brian Bushnell at the following [link](https://zenodo.org/record/4629921#.YFnf50j7SL4). If you want to use the standard YAMP config, please save this file in `./assets/data/`, using the instruction below (which assumes you are in the YAMP repository folder). You can find more information regarding the folder layout [[here|Folders layout]].
 
 ```
-conda install -c bioconda  metaphlan2=2.6.0 qiime=1.9.1 humann2=0.9.9
+cd ./assets/data/
+wget https://zenodo.org/record/4629921/files/hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz
 ```
 
-
-## Other requirements
-
-YAMP requires a set of databases that are queried during its execution. Some of them should be automatically downloaded when installing the tools listed in the dependencies (or using specialised scripts, as those available with HUMAnN2), whilst other should be created by the user. Specifically, you will need:
-
-- a FASTA file listing the adapter sequences to remove in the trimming step. This file should be available within the BBmap installation. If not, please download it from [here](https://github.com/BioInfoTools/BBMap/blob/master/resources/adapters.fa);
-- two FASTA file describing synthetic contaminants. These files (`sequencing_artifacts.fa.gz` and `phix174_ill.ref.fa.gz`) should be available within the BBmap installation. If not, please download them from [here](https://sourceforge.net/projects/bbmap/);
-- a FASTA file describing the contaminating genome(s). This file should be created by the users according to the contaminants present in their dataset. When analysing human metagenome, we suggest the users to always include the human genome. Please note that this file should be indexed beforehand. This can be done using BBMap, using the following command: `bbmap.sh -Xmx24G ref=my_contaminants_genomes.fa.gz `. 
-	We suggest to download the FASTA file provided by Brian Bushnell for removing human contamination, using the instruction available [here](http://seqanswers.com/forums/showthread.php?t=42552);
-- the BowTie2 database file for MetaPhlAn2. This file should be available within the MetaPhlAn2 installation. If not, please download it from [here](https://bitbucket.org/biobakery/metaphlan2/src/40d1bf693089836b5895623dd9ab1b21eb9a794c/db_v20/);
-- the ChocoPhlAn and UniRef databases, that can be downloaded directly by HUMAnN2, as explained [here](https://bitbucket.org/biobakery/humann2/wiki/Home#markdown-header-5-download-the-databases);
-- [optional] a phylogenetic tree used by QIIME to compute a set of alpha-diversity measures (see [here](http://qiime.org/scripts/alpha_diversity.html) for details).
-
-You can find an example of the folders layouts [[here|Folders layout example]]. 
-Please note that this layout is only an example: you can use any layout you wish and specify the resource paths in the `nextflow.config` file. The [[How to run YAMP|How to run YAMP]] tutorial will explain you how to edit the configuration file.  
-
-You can also download all these files (please note that it might be necessary to edit this file list according to the analysis at hand) either from Zenodo ([https://zenodo.org/record/1068229#.Wh7a3rTQqL4](https://zenodo.org/record/1068229#.Wh7a3rTQqL4)), or using the following command:
+YAMP allows providing a FASTA file describing the contaminant (pan)genome that will be indexed automatically. However, to save time, you can index it beforehand, using the following command:
 
 ```
-wget https://zenodo.org/record/1068229/files/YAMP_resources_20171128.tar.gz
+cd ./assets/data/
+bbmap.sh -Xmx24G ref=my_foreign_genome.fa.gz
+```
+(this command assumes that the FASTA file is saved in the folder above).
+
+You can then set the path to the index in the `foreing_genome_ref` parameter (while leaving the `foreing_genome` parameter empty) in your configuration file(s) as:
+
+```
+foreign_genome = ""
+foreign_genome_ref = "$baseDir/assets/data/ref"
 ```
 
-If you use this data file, please note that, before running YAMP, the FASTA file describing the human (contaminating) genome should be indexed with the following command:
+(more on configuration files [[here|How to use Nextflow profiles]])
+
+
+### Notes on the MetaPhlAn databases
+
+To allows for the tests to run, we have provided some demo datasets. However, a demo set was not available for MetaPhlAn. Reasonably, GitHub limits individual files in a repository to a 100 MB maximum size, which makes it impossible to provide them in this repository. Therefore, to facilitate users that would only try YAMP and/or do not wish to deal with the MetaPhlAn auto-download procedure, we have provided them [here](https://zenodo.org/record/4629921#.YFnf50j7SL4) (version: mpa_v30_CHOCOPhlAn_201901). Please download the tar file in the `./assets/data/` folder, where you can decompress it. You can use the following command (which assumes you are in the YAMP repository folder):
 
 ```
-bbmap.sh -Xmx24G ref=hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz
+cd ./assets/data/
+wget https://zenodo.org/record/4629921/files/metaphlan_databases.tar.gz
+tar -xzf metaphlan_databases.tar.gz
 ```
 
-**Please also note that the size of this compressed data file is 16.7 GB.** 
+- Please note: this file is about 2GB large!
+- Please remember: these are the *actual* MetaPhlAn databases (and not demo files) and can be used in all your analyses!
 
+
+### Notes on the Zenodo data file and retro compatibility
+
+If you have downloaded the Zenodo file provided with version YAMP prior to 0.9.5 (published [here](https://zenodo.org/record/1068229#.YFiupUj7SL5)), please note that this file is no longer compatible but mostly **outdated** and should not be used. 

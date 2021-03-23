@@ -2,7 +2,7 @@ If you want to run YAMP:
 
 1. Install Nextflow, Docker and/or Singularity, as explained [[here|Getting Started]].	
 
-2. From the command line clone the YAMP GitHub repository, which includes the configuration file:
+2. From the command line clone the YAMP GitHub repository, which includes several configuration files (described  [[here|How to use Nextflow profiles]]):
    ```
    git clone https://github.com/alesssia/YAMP.git
    ```	
@@ -10,25 +10,17 @@ If you want to run YAMP:
    ```
    cd YAMP
    ```
-4. Download the databases and index the human genome. 
-   ```
-   wget https://zenodo.org/record/1068229/files/YAMP_resources_20171128.tar.gz
-   tar -xzf YAMP_resources_20171128.tar.gz
-   bbmap.sh -Xmx12G ref=hg19_main_mask_ribo_animal_allplant_allfungus.fa.gz
-   ```
-Please note that the compressed data file is 16.7GB large, ~30GB once decompressed. Please set also the BBmap's memory requirement to a value suitable for your system.
+4. Download the additional resources, as explained [[here|Getting Started]].	
 
-5. Run YAMP:
+5. Run YAMP (with paired-end reads, default parameters, using docker containers):
    ```
-   nextflow run YAMP.nf --reads1 your_reads_1.fq.gz --reads2 your_reads_2.fq.gz 
-   --prefix your_sample_prefix --outdir your_output_folder--mode complete
-   --with-docker docker://alesssia/yampdocker
+   nextflow run YAMP.nf --reads1 myfile_R1.fq.gz --reads2 myfile_R2.fq.gz --prefix name 
+      --mode complete --profile base,docker
    ``` 
    Do you have single-end reads? No problem, run:
    ```
-   nextflow run YAMP.nf --reads1 your_reads.fq.gz --librarylayout single
-   --prefix your_sample_prefix --outdir your_output_folder--mode complete
-   --with-docker docker://alesssia/yampdocker
+   nextflow run YAMP.nf --reads1 myfile_R1.fq.gz --singleEnd true --prefix name
+     --mode complete --profile base,docker
    ```
 
 Do you want to know more? Have a look at the other tutorials in this wiki!

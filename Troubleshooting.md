@@ -2,12 +2,6 @@ Here there is a list of known issues, with the hope that they will be helpful.
 Please report any issue using the [GitHub platform](https://github.com/alesssia/YAMP/issues).
 
 * the `--prefix` option can't contain a `#`. If you use it, the pipeline will terminate early with no error message (Thanks to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/6)) 
-* if you are using the `sequencing_artifacts.fa` resources we made available through [Zenodo](https://zenodo.org/record/1068229#.Wh7a3rTQqL4), and a BBmap version higher than 37.52, please be aware that the `contam_15` sequence contains a `P` char that your version of BBmap would not be able to process. To solve the issue you can either
-	 1. downgrade BBmap, 
-	 2. substitute the `sequencing_artifacts.fa` file you found in the Zenodo archive with that made available with your (newest) BBmap version (you can find it in the BBmap archive, downloadable [here](https://sourceforge.net/projects/bbmap/)),
-	 3. edit the `sequencing_artifacts.fa` file using the BBmap command `fixjunk` (or remove the offending `P`)
-	 
-  Thanks again to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/6) 
 * If you get this error:
   ```
   Command error:
@@ -15,11 +9,19 @@ Please report any issue using the [GitHub platform](https://github.com/alesssia/
   touch: cannot touch ‘.command.trace’: Permission denied
   ```
   please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file. Thanks to [wangdatou2009](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
-* When running on AWSbacth, YAMP may fail when reaching the `alphaDiversity` step due to a missing file, prompting the following message:
+* When running on AWSbacth, YAMP may fail when reaching the `alpha_diversity` step due to a missing file, prompting the following message:
   ```
   Caused by:
-    Can't stage file file:///efs/yamp/tests/batch/null -- file does not exis
+    Can't stage file file:///efs/yamp/tests/batch/null -- file does not exist
   ```
-  To solve this you should edit the `YAMP.nf` file as described [here](https://github.com/alesssia/YAMP/issues/14) by [Gil Freund](https://github.com/gilfreund), who spot and fixed the issue. Thanks Gil!
+  To solve this you should edit the `YAMP.nf` file as described [here](https://github.com/alesssia/YAMP/issues/14) by [Gil Freund](https://github.com/gilfreund), who found and fixed the issue. Thanks Gil!
   
-  
+
+### Versions prior to 0.9.5
+
+* if you are using the `sequencing_artifacts.fa` resources we made available through [Zenodo](https://zenodo.org/record/1068229#.Wh7a3rTQqL4), and a BBmap version higher than 37.52, please be aware that the `contam_15` sequence contains a `P` char that your version of BBmap would not be able to process. To solve the issue you can either
+	 1. downgrade BBmap, 
+	 2. substitute the `sequencing_artifacts.fa` file you found in the Zenodo archive with that made available with your (newest) BBmap version (you can find it in the BBmap archive, downloadable [here](https://sourceforge.net/projects/bbmap/)),
+	 3. edit the `sequencing_artifacts.fa` file using the BBmap command `fixjunk` (or remove the offending `P`)
+	 
+  Thanks to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/6) 

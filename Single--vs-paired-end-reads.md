@@ -1,14 +1,20 @@
-YAMP can handle both single- and paired-end reads just using a single parameter, that is `librarylayout` in the `nextflow.config` file. The default YAMP behaviour is to use paired-end reads (so `librarylayout = "paired"`) but if you are using single-end reads you should set it to `"single"`. This parameter can also be set at run time, adding `--librarylayout single` or `--librarylayout paired` to the command line, as in the two examples below:
+This tutorial explains how to use YAMP with single- and paired-end reads.
+
+YAMP can handle both single- and paired-end reads just using a single parameter: `singleEnd`.
+
+The default YAMP behaviour is to use paired-end reads (so `singleEnd = false`, in `./conf/base.config`, please refer to the [[How to use Nextflow profiles|How to use Nextflow profiles]] tutorial for details). Therefore if you are using single-end reads you should remember to set it to `true`. 
+
+To set it at run time, you should add either `--singleEnd true` or `--singleEnd false` to the command line, as in the two examples below:
 
 * paired-end reads:
 ```
-nextflow run YAMP.nf --reads1 R1 --reads2 R2 --prefix mysample --outdir outputdir --mode MODE --librarylayout paired
+nextflow run YAMP.nf --reads1 myfile_R1.fq.gz --reads2 myfile_R2.fq.gz --singleEnd false
 ```
-where `R1` and `R2` represent the path to the raw data (two compressed paired-end FASTQ files), `mysample` is a prefix that will be used to label all the resulting files, `outputdir` is the directory where the results will be stored, and `MODE` is any of the following: < QC, characterisation, complete >;
 * single-end reads:
 ```
-nextflow run YAMP.nf --reads1 R --prefix mysample --outdir outputdir --mode MODE --librarylayout single
+nextflow run YAMP.nf --reads1 myfile.fq.gz --singleEnd true
 ```
-where `R` represents the path to the raw data (a compressed single-end FASTQ file), and the other parameters are as above.
 
-	
+## Retro compatibility
+
+The way YAMP handles externally single- and paired-end layout has changed in version 0.9.5, and it is no longer compatible with previous versions of the tool. If this is a problem for you, please [open an issue](https://github.com/alesssia/YAMP/issues) and we will try to help.
