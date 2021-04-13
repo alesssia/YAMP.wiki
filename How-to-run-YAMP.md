@@ -158,10 +158,10 @@ We can now run YAMP with the following command:
 ```
 nextflow run YAMP.nf -reads1 random_ncbi_reads_with_duplicated_and_contaminants_R1.fastq.gz 
    --reads2 random_ncbi_reads_with_duplicated_and_contaminants_R2.fastq.gz 
-   --profile test,docker
+   -profile test,docker
 ```
 
-where the `--profile test,docker` is telling YAMP to use the following profiles (as specified in `nextflow.config`):
+where the `-profile test,docker` is telling YAMP to use the following profiles (as specified in `nextflow.config`):
 
 ```
 test {
@@ -181,7 +181,7 @@ We used mode `complete` because we wanted to run the entire workflow. If we want
 ```
 nextflow run YAMP.nf -reads1 random_ncbi_reads_with_duplicated_and_contaminants_R1.fastq.gz 
    --reads2 random_ncbi_reads_with_duplicated_and_contaminants_R2.fastq.gz 
-   --mode QC --profile test,docker
+   --mode QC -profile test,docker
 ```
 
 Please note that parameters set on the command line overwrite those specified in the `config` files.

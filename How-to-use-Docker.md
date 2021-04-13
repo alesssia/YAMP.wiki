@@ -8,7 +8,7 @@ YAMP also provides a `docker` profile that can be used to tell Nextflow to enabl
 
 ```
 nextflow run YAMP.nf --reads1 myfile_R1.fq.gz --reads2 myfile_R2.fq.gz --prefix my_sample  
-   --outdir output_folder --mode complete --profile base,docker
+   --outdir output_folder --mode complete -profile base,docker
 ```
 
 The `docker` profile is defined (along with all the other Nextflow YAMP profiles) in the `nexflow.config` file as follow:

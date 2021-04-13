@@ -8,7 +8,7 @@ YAMP also provides a `singularity` profile that can be used to tell Nextflow to 
 
 ```
 nextflow run YAMP.nf --reads1 myfile_R1.fq.gz --reads2 myfile_R2.fq.gz --prefix my_sample  
-   --outdir output_folder --mode complete --profile base,singularity
+   --outdir output_folder --mode complete -profile base,singularity
 ```
 
 The `singularity` profile is defined (along with all the other Nextflow YAMP profiles) in the `nexflow.config` file as follow:
