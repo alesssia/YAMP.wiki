@@ -32,16 +32,11 @@ You can find more information about Docker containers and Nextflow [here](https:
 ## Troubleshooting
 
 If you get this error:
-
 ```
 Command error:
 WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
-touch: cannot touch ‘.command.trace’: Permission denied
 ```
-
-please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file (thanks to [wangdatou200](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
-
-This parameter is already set if you use the `docker` profile provided in the `nexflow.config` file.
+please decomment the following line: `docker.runOptions = "--memory-swap '-1'"` in the `nextflow.config` file. Thanks to [Flavia Flaviani](https://github.com/flacchy) for identifying and solving this problem.
 
 
 ## Retro compatibility

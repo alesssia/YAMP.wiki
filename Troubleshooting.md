@@ -1,14 +1,22 @@
 Here there is a list of known issues, with the hope that they will be helpful. 
 Please report any issue using the [GitHub platform](https://github.com/alesssia/YAMP/issues).
 
-* the `--prefix` option can't contain a `#`. If you use it, the pipeline will terminate early with no error message (Thanks to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/6)) 
 * If you get this error:
   ```
   Command error:
   WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
-  touch: cannot touch ‘.command.trace’: Permission denied
   ```
-  please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file. Thanks to [wangdatou2009](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
+  please decomment the following line: `docker.runOptions = "--memory-swap '-1'"` in the `nextflow.config` file. Thanks to [Flavia Flaviani](https://github.com/flacchy) for identifying and solving this problem.
+
+* if you get this error:
+  ```
+  Command error:
+  Command 'ps' required by nextflow to collect task metrics cannot be found
+  ```
+  please ensure that `trace`, `timeline`, and `report` are set to `false`in the `nextflow.config` file (default behaviour from version 0.9.5.2). Thanks to [Guillaume Filion](https://github.com/gui11aume) for pointing it out [here]().
+
+* the `--prefix` option can't contain a `#`. If you use it, the pipeline will terminate early with no error message. Thanks to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/17).
+
 * When running on AWSbacth, YAMP may fail when reaching the `alpha_diversity` step due to a missing file, prompting the following message:
   ```
   Caused by:
@@ -18,6 +26,14 @@ Please report any issue using the [GitHub platform](https://github.com/alesssia/
   
 
 ### Versions prior to 0.9.5
+
+* If you get this error:
+  ```
+  Command error:
+  WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+  touch: cannot touch ‘.command.trace’: Permission denied
+  ```
+  please add `docker.runOptions = '-u $(id -u):$(id -g)'` in the `nextflow.config` file. Thanks to [wangdatou2009](https://github.com/wangdatou2009) for pointing this out [here](https://github.com/alesssia/YAMP/issues/7).
 
 * if you are using the `sequencing_artifacts.fa` resources we made available through [Zenodo](https://zenodo.org/record/1068229#.Wh7a3rTQqL4), and a BBmap version higher than 37.52, please be aware that the `contam_15` sequence contains a `P` char that your version of BBmap would not be able to process. To solve the issue you can either
 	 1. downgrade BBmap, 
