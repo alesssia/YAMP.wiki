@@ -31,7 +31,7 @@ YAMP requires a set of databases that are queried during its execution. Some of 
 - Two FASTA file describing synthetic contaminants. Basic versions are provided in this repository (`./assests/data/sequencing_artifacts.fa.gz` and `./assests/data/phix174_ill.ref.fa.gz`), but please note that both may need to be customised.
 - A FASTA file describing the contaminant (pan)genome. This file should be created by the users according to the contaminants present in their dataset. When analysing human metagenomes, we recommend always including the human genome. We suggest downloading the FASTA file provided by Brian Bushnell for removing human contamination, using the instruction available [here](http://seqanswers.com/forums/showthread.php?t=42552) and/or in the [section below](#notes-on-the-contaminant-human-genome). 
 - the BowTie2 database files for MetaPhlAn. These files should be downloaded the first time you run MetaPhlAn. Please refer to their [webpage](https://huttenhower.sph.harvard.edu/metaphlan/) for details, or to the [section below](#notes-on-the-metaphlan-databases) for an alternative approach.
-- the ChocoPhlAn and UniRef databases for HUMAnN. Both can be downloaded directly by HUMAnN. Please refer to their [webpage](https://huttenhower.sph.harvard.edu/humann) for details. 
+- the ChocoPhlAn and UniRef databases for HUMAnN. Both can be downloaded directly by HUMAnN. Please refer to their [webpage](https://huttenhower.sph.harvard.edu/humann) for details and/or to the [section below](#notes-on-the-humann-databases).
 
 Please note that we are no longer providing all these files on Zenodo. If this is a problem for you, please [open an issue](https://github.com/alesssia/YAMP/issues) and we will try to help.
 
@@ -78,6 +78,32 @@ tar -xzf metaphlan_databases.tar.gz
 - Please note: this file is about 2GB large!
 - Please remember: these are the *actual* MetaPhlAn databases (and not demo files) and can be used in all your analyses!
 
+
+### Notes on the HUMAnN databases
+
+HUMAnN provides a very helpful and easy-to-use command to download the required databases, that is `humann_databases`. This command requires users to specify which database to download (ChocoPhlAn and UniRef) and where to save them (`./assets/data/chocophlan` and `./assets/data/uniref`, if your are using the layout used in the YAMP tutorials and config files, described [[here|Folders layout]]).
+
+`humann_databases` is included in the Docker/Singularity container specified in `nextflow.config`, therefore, you can download them using the commands below. 
+
+**If you are using Docker.** These command assume that *i)* docker is installed and running, *ii)* the biobakery image is available (you can pull it with: `docker pull biobakery/workflows:3.0.0.a.6.metaphlanv3.0.7`), *iii)* you are using the [[suggested folders layout|Folders layout]], and *iv)* you are running the command from the YAMP home folder.
+
+```
+docker container run --volume $HOME:$HOME --workdir $PWD -it biobakery/workflows:3.0.0.a.6.metaphlanv3.0.7
+   humann_databases --download chocophlan full ./assets/data/chocophlan 
+docker container run --volume $HOME:$HOME --workdir $PWD -it biobakery/workflows:3.0.0.a.6.metaphlanv3.0.7
+   humann_databases --download uniref uniref90_diamond ./assets/data/uniref
+```
+
+**If you are using Singularity.** These command assume that *i)* singularity is installed and running, *ii)* the biobakery image is available (you can pull it with: `singularity pull docker://biobakery/workflows:3.0.0.a.6.metaphlanv3.0.7`), *iii)* you are using the [[suggested folders layout|Folders layout]], and *iv)* you are running the command from the YAMP home folder.
+
+```
+singularity run biobakery/workflows:3.0.0.a.6.metaphlanv3.0.7 humann_databases --download chocophlan full
+   ./assets/data/chocophlan 
+singularity run biobakery/workflows:3.0.0.a.6.metaphlanv3.0.7 humann_databases --download uniref uniref90_diamond
+   ./assets/data/uniref
+```
+
+The time required to download these databases will depend upon the speed of your internet connection. 
 
 ### Notes on the Zenodo data file and retro compatibility
 
