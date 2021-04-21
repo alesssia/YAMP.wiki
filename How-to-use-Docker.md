@@ -11,7 +11,7 @@ nextflow run YAMP.nf --reads1 myfile_R1.fq.gz --reads2 myfile_R2.fq.gz --prefix 
    --outdir output_folder --mode complete -profile base,docker
 ```
 
-The `docker` profile is defined (along with all the other Nextflow YAMP profiles) in the `nexflow.config` file as follow:
+The `docker` profile is defined (along with all the other Nextflow YAMP profiles) in the `nexflow.config` file as follows:
 
 ```
 docker.enabled = true
