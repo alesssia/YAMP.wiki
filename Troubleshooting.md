@@ -13,8 +13,27 @@ Please report any issue using the [GitHub platform](https://github.com/alesssia/
   Command error:
   Command 'ps' required by nextflow to collect task metrics cannot be found
   ```
-  please ensure that `trace`, `timeline`, and `report` are set to `false`in the `nextflow.config` file (default behaviour from version 0.9.5.2). Thanks to [Guillaume Filion](https://github.com/gui11aume) for pointing it out [here]().
+  please ensure that `trace`, `timeline`, and `report` are set to `false`in the `nextflow.config` file (default behaviour from version 0.9.5.2). Thanks to [Guillaume Filion](https://github.com/gui11aume) for pointing it out [here](https://github.com/alesssia/YAMP/issues/17).
+  
+* if you get this or a similar error:
+  ```
+  Command error:
+  .command.sh: line 4: dedup_mqc.txt: Operation not permitted
+  ```  
+  please uncheck `Use gRPC FUSE for file sharing` in your Docker Desktop app (Docker Desktop &#8594; Preferences &#8594; General) in order to use the legacy osxfs file sharing. This should happen only on MacOS when using Docker.
 
+* if the `alpha_diversity` process (qiime2) generates the following error:
+  ```
+  An unexpected error has occurred:
+  [Errno 17] File exists: '/tmp/q2-BIOMV210DirFmt-_5c_f1px' -> '/tmp/qiime2-archive-zn0r4jma/0bf95333-bd7f-4bd0-8726-645c0016e339/data'   
+  ```
+  please create a local tmpdir and export it accordingly before running qiime2:
+  ```
+  export TMPDIR=/path/to/your/desired/local/tmp
+  mkdir $TMPDIR
+  ```
+  Thanks to [Nadine](https://github.com/Rhinogradentia) for identifying and solving this problem [here](https://github.com/alesssia/YAMP/issues/20). 
+  
 * the `--prefix` option can't contain a `#`. If you use it, the pipeline will terminate early with no error message. Thanks to [Will Rowe](https://github.com/will-rowe) for pointing it out [here](https://github.com/alesssia/YAMP/issues/17).
 
 * When running on AWSbacth, YAMP may fail when reaching the `alpha_diversity` step due to a missing file, prompting the following message:
